@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d0b1a" />
+  <title>Sunstate Atlas — Channel Finds Map for Leonida</title>
+  <meta name="description" content="Rare cars, Moses jobs and secret spots found live on stream, pinned on a searchable map of Leonida with the clip for each one." />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="map" aria-label="Interactive map">
+    <div id="world"></div>
+    <div id="pins"></div>
+  </div>
+  <a id="attrib" href="https://gtadb.org" target="_blank" rel="noopener">Map &amp; data © gtadb.org &amp; contributors · CC BY 4.0</a>
+
+  <header id="topbar">
+    <div class="search">
+      <svg viewBox="0 0 24 24" class="ico"><path d="M10 4a6 6 0 104.47 10l4.77 4.77 1.41-1.41L15.88 12.6A6 6 0 0010 4zm0 2a4 4 0 110 8 4 4 0 010-8z"/></svg>
+      <input id="q" type="search" placeholder="Search gas, cars, weapons…" autocomplete="off" />
+      <button id="clearQ" class="icon-btn" hidden aria-label="Clear search">✕</button>
+    </div>
+    <button id="menuBtn" class="icon-btn" aria-label="Menu">☰</button>
+  </header>
+
+  <nav id="chips" aria-label="Category filters"></nav>
+
+  <div id="zoomCtl">
+    <button id="zin" aria-label="Zoom in">+</button>
+    <button id="zout" aria-label="Zoom out">−</button>
+    <button id="zfit" aria-label="Reset view">⤢</button>
+  </div>
+
+  <section id="sheet" class="collapsed">
+    <div id="sheetHandle"><span></span></div>
+    <div id="sheetHead">
+      <strong id="resultCount">0 places</strong>
+      <label class="toggle"><input type="checkbox" id="hideFound" /> Hide found</label>
+    </div>
+    <ul id="results"></ul>
+  </section>
+
+  <div id="detail" hidden>
+    <div class="card">
+      <button class="icon-btn close" id="detailClose" aria-label="Close">✕</button>
+      <div class="tag" id="dCat"></div>
+      <h2 id="dName"></h2>
+      <p id="dDesc"></p>
+      <div id="dClip" hidden></div>
+      <p class="meta" id="dMeta"></p>
+      <div class="row">
+        <button id="dSave" class="btn primary" hidden>Save to my pins</button>
+        <button id="dFound" class="btn primary">Mark found</button>
+        <button id="dShare" class="btn">Share</button>
+        <button id="dDelete" class="btn danger" hidden>Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="menu" hidden>
+    <div class="card">
+      <button class="icon-btn close" id="menuClose" aria-label="Close">✕</button>
+      <h2>Sunstate Atlas</h2>
+      <p class="muted">Rare cars, Moses jobs and wild spots found live on stream, each with the clip where it happened.</p>
+      <div class="stack">
+        <a class="btn primary" href="https://www.youtube.com/channel/UCRoWVnx2bMetsvGF3yLVZzg?sub_confirmation=1" target="_blank" rel="noopener">▶ Watch the streams on YouTube</a>
+      </div>
+      <p class="muted"><b>Found something?</b> Long-press (or right-click) the spot to drop a pin, add a clip link if you have one, then tap <b>Share</b> and post the link in the comments. The best finds get added to the map.</p>
+      <div class="stack">
+        <button class="btn" id="exportBtn">Export my pins &amp; progress</button>
+        <label class="btn">Import pins file<input type="file" id="importFile" accept="application/json" hidden /></label>
+        <button class="btn danger" id="resetBtn">Reset found progress</button>
+      </div>
+      <p class="disclaimer">Unofficial fan-made companion. Not affiliated with, endorsed by, or sponsored by Rockstar Games or Take-Two Interactive. All game names are trademarks of their respective owners. </p>
+      <p class="disclaimer"><b>Map &amp; places:</b> GTADB — <a href="https://gtadb.org" target="_blank" rel="noopener">gtadb.org</a> and contributors, licensed <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> <span id="gtadbRev"></span>. Changes: places re-categorised, names shortened, demolished/doubtful entries removed. Community map, not an official Rockstar map — positions may be approximate.</p>
+    </div>
+  </div>
+
+  <div id="addPin" hidden>
+    <form class="card" id="addForm">
+      <button type="button" class="icon-btn close" id="addClose" aria-label="Close">✕</button>
+      <h2>Drop a pin</h2>
+      <p class="meta" id="addCoords"></p>
+      <label>Name<input name="name" required maxlength="60" /></label>
+      <label>Category<select name="cat" id="addCat"></select></label>
+      <label>Notes<textarea name="desc" rows="3" maxlength="400"></textarea></label>
+      <label>Clip link (optional)<input name="clip" type="url" inputmode="url" maxlength="200" placeholder="YouTube Short or video link" /></label>
+      <button class="btn primary" type="submit">Save pin</button>
+    </form>
+  </div>
+
+  <div id="toast" hidden></div>
+
+  <script src="data/tiles.js"></script>
+  <script src="data/gtadb.js"></script>
+  <script src="data/gtadb-version.js"></script>
+  <script src="data/locations.js"></script>
+  <script src="data/channel-pins.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
